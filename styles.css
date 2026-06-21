@@ -1,0 +1,384 @@
+/* ===========================
+   CSS Custom Properties
+   =========================== */
+:root {
+  /* Colors */
+  --color-primary: hsl(300, 43%, 22%);
+  --color-secondary: hsl(333, 80%, 67%);
+  --color-text: hsl(303, 10%, 53%);
+  --color-bg-light: hsl(300, 24%, 96%);
+  --color-white: hsl(0, 0%, 100%);
+
+  /* Typography */
+  --font-family: 'League Spartan', sans-serif;
+  --font-size-base: 15px;
+  --font-size-heading: 2.8rem;
+  --font-size-rating: 0.8125rem;
+  --font-size-card: 0.8125rem;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+
+  /* Layout */
+  --max-width: 1110px;
+}
+
+/* ===========================
+   Reset & Base Styles
+   =========================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: var(--font-size-base);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: 400;
+  line-height: 1.5;
+  background-color: var(--color-white);
+  color: var(--color-text);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ===========================
+   Layout
+   =========================== */
+body {
+  background-image: url('images/bg-pattern-top-desktop.svg');
+  background-repeat: no-repeat;
+  background-position: top center;
+  background-size: 100% auto;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  position: relative;
+  z-index: 1;
+}
+
+/* ===========================
+   Hero Section
+   =========================== */
+.hero {
+  text-align: center;
+  max-width: 375px;
+  margin: 0 auto var(--spacing-xl);
+}
+
+.hero h1 {
+  font-size: var(--font-size-heading);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.hero p {
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* ===========================
+   Ratings Section
+   =========================== */
+.ratings {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xxl);
+}
+
+.rating-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background-color: var(--color-bg-light);
+  border-radius: 8px;
+  padding: var(--spacing-md) var(--spacing-xl);
+  width: 100%;
+  max-width: 445px;
+}
+
+.rating-card .stars {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.rating-card .stars img {
+  width: 17px;
+  height: 16px;
+}
+
+.rating-card p {
+  font-size: var(--font-size-rating);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ===========================
+   Testimonials Section
+   =========================== */
+.testimonials {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.testimonial-card {
+  background-color: var(--color-primary);
+  border-radius: 8px;
+  padding: var(--spacing-lg);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.author .avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.author-info h3 {
+  font-size: var(--font-size-card);
+  font-weight: 700;
+  color: var(--color-white);
+  line-height: 1.2;
+}
+
+.author-info .verified {
+  font-size: var(--font-size-card);
+  color: var(--color-secondary);
+  line-height: 1.2;
+}
+
+.testimonial-card blockquote {
+  margin: 0;
+  padding: 0;
+  font-size: var(--font-size-card);
+  line-height: 1.6;
+  color: var(--color-white);
+  font-weight: 400;
+}
+
+/* ===========================
+   Attribution Footer
+   =========================== */
+.attribution {
+  font-size: 0.6875rem;
+  text-align: center;
+  margin-top: var(--spacing-xxl);
+  position: relative;
+  z-index: 1;
+}
+
+.attribution a {
+  color: hsl(228, 45%, 44%);
+}
+
+/* Background pattern at bottom */
+main::after {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60vh;
+  background-image: url('images/bg-pattern-bottom-desktop.svg');
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: 100% auto;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ===========================
+   Responsive - Tablet (768px+)
+   =========================== */
+@media (min-width: 768px) {
+  :root {
+    --font-size-heading: 2rem;
+  }
+
+  .container {
+    padding: var(--spacing-xxl);
+  }
+
+  .hero {
+    max-width: 445px;
+    margin-bottom: var(--spacing-xxl);
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .ratings {
+    margin-bottom: 64px;
+  }
+
+  .testimonial-card {
+    padding: var(--spacing-xl);
+  }
+
+  .testimonial-card blockquote {
+    font-size: var(--font-size-base);
+  }
+
+  main::after {
+    background-image: url('images/bg-pattern-bottom-desktop.svg');
+  }
+}
+
+/* ===========================
+   Responsive - Desktop (1024px+)
+   =========================== */
+@media (min-width: 1024px) {
+  :root {
+    --font-size-heading: 2.8rem;
+    --font-size-rating: 0.8125rem;
+    --font-size-card: 0.8125rem;
+  }
+
+  .container {
+    padding: 79px 45px;
+  }
+
+  /* Desktop: Hero and Ratings side by side */
+  .main-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-xl);
+  }
+
+  .hero {
+    text-align: left;
+    max-width: 445px;
+    margin-bottom: 0;
+    flex: 1;
+  }
+
+  .hero h1 {
+    font-size: var(--font-size-heading);
+  }
+
+  .ratings {
+    flex: 1;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 0;
+  }
+
+  .rating-card {
+    flex-direction: row;
+    width: auto;
+    padding: var(--spacing-md) 24px;
+  }
+
+  .rating-card:nth-child(2) {
+    margin-left: 40px;
+  }
+
+  .rating-card:nth-child(3) {
+    margin-left: 80px;
+  }
+
+  .rating-card p {
+    font-size: var(--font-size-rating);
+  }
+
+  /* Desktop: Testimonials in a row */
+  .testimonials {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    margin-top: 64px;
+    align-items: flex-start;
+  }
+
+  .testimonial-card {
+    flex: 1;
+    padding: var(--spacing-lg) 32px 40px;
+  }
+
+  .testimonial-card:nth-child(2) {
+    margin-top: 20px;
+  }
+
+  .testimonial-card:nth-child(3) {
+    margin-top: 40px;
+  }
+
+  .testimonial-card blockquote {
+    font-size: var(--font-size-card);
+  }
+
+  .author .avatar {
+    width: 44px;
+    height: 44px;
+  }
+
+  .author-info h3 {
+    font-size: var(--font-size-card);
+  }
+
+  .author-info .verified {
+    font-size: var(--font-size-card);
+  }
+}
+
+/* ===========================
+   Responsive - Mobile (max 767px)
+   =========================== */
+@media (max-width: 767px) {
+  body {
+    background-image: url('images/bg-pattern-top-mobile.svg');
+  }
+
+  main::after {
+    background-image: url('images/bg-pattern-bottom-mobile.svg');
+  }
+}
